@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+    <style>
+    body {
+        background-color: black;
+        color: gold;
+    }
+    h1 {
+    font-size: 32px;
+    border-bottom: 2px solid gold;
+    padding-bottom: 10px;
+}
+input, select {
+    background-color: #1a1a1a;
+    border: 1px solid #b8860b;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+button {
+    margin-top: 16px;
+    background-color: gold;
+    color: black;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+label {
+    display: block;
+    margin-top: 16px;
+    font-size: 13px;
+    color: gray;
+}
+body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+    color: gold;
+    font-family: Georgia, serif;
+    padding: 40px;
+    min-height: 100vh;
+}
+#factura {
+    margin-top: 24px;
+    display: none;
+    border: 2px solid gold;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+}
+#resumen_cita {
+    margin-top: 24px;
+    border: 2px solid gold;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    background-color: #111;
+}
+</style>
+<body>
+<img src="logo.jpeg" style="width: 300px; border-radius: 10px; display: block; margin: 0 auto 30px auto;">
+<div style="display: flex; justify-content: center; gap: 16px; margin-bottom: 30px; flex-wrap: wrap;">
+    <img src="corte1.jpeg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 2px solid gold;">
+    <img src="corte2.jpeg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 2px solid gold;">
+    <img src="corte3.jpeg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 2px solid gold;">
+    <img src="corte4.jpeg" style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px; border: 2px solid gold;">
+</div>
+<div style="max-width: 500px; margin: 0 auto; background: #111; border: 1px solid gold; border-radius: 16px; padding: 40px;">
+<h2>📅 Agendar Cita</h2>
+
+<label>Ingrese su nombre:</label>
+<input type="text" id="nombre_cita">
+
+<label>¿Qué servicio desea?</label>
+<select id="servicio_cita">
+    <option value="Midfade">Midfade — $30.000</option>
+    <option value="Taper Mullet">Taper Mullet — $35.000</option>
+    <option value="El Siete">El Siete — $25.000</option>
+    <option value="Taper Fade">Taper Fade — $30.000</option>
+    <option value="El Cuadrito">El Cuadrito — $20.000</option>
+</select>
+
+
+
+<label>Día:</label>
+<select id="dia_cita" onchange="actualizarHoras()">
+    <option value="lunes">Lunes</option>
+    <option value="martes">Martes</option>
+    <option value="miercoles">Miércoles</option>
+    <option value="jueves">Jueves</option>
+    <option value="viernes">Viernes</option>
+    <option value="sabado">Sábado</option>
+    <option value="domingo">Domingo</option>
+</select>
+
+<label>Hora:</label>
+<select id="hora_cita">
+</select>
+
+<br><br>
+<button onclick="agendar()">Agendar Cita</button>
+<div id="resumen_cita"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+emailjs.init("2mm2byHjycKNfr9p8")
+
+    function actualizarHoras() {
+    var dia = document.getElementById("dia_cita").value
+    var select = document.getElementById("hora_cita")
+    select.innerHTML = ""
+    var horas = []
+
+    if (dia === "semana") {
+        horas = ["11:00 am", "11:30 am", "12:00 pm", "12:30 pm",
+                 "1:00 pm", "1:30 pm", "2:00 pm", "2:30 pm",
+                 "3:00 pm", "3:30 pm", "4:00 pm", "4:30 pm",
+                 "5:00 pm", "5:30 pm", "6:00 pm", "6:30 pm", "7:00 pm"]
+    } else {
+        horas = ["11:00 am", "11:30 am", "12:00 pm", "12:30 pm",
+                 "1:00 pm", "1:30 pm", "2:00 pm", "2:30 pm",
+                 "3:00 pm", "3:30 pm", "4:00 pm", "4:30 pm",
+                 "5:00 pm", "5:30 pm", "6:00 pm", "6:30 pm",
+                 "7:00 pm", "7:30 pm", "8:00 pm", "8:30 pm", "9:00 pm"]
+    }
+
+    for (var i = 0; i < horas.length; i++) {
+        select.innerHTML += "<option>" + horas[i] + "</option>"
+    }
+}
+
+actualizarHoras()
+
+function agendar() {
+    var nombre = document.getElementById("nombre_cita").value
+    var servicio = document.getElementById("servicio_cita").value
+    var dia = document.getElementById("dia_cita").value
+    var hora = document.getElementById("hora_cita").value
+    var hoy = new Date()
+    var mes = hoy.getMonth()
+    var anio = hoy.getFullYear()
+    var hora = document.getElementById("hora_cita").value
+
+    document.getElementById("resumen_cita").innerHTML =
+    "<h2>✅ Cita Agendada</h2>" +
+    "<p>Cliente: " + nombre + "</p>" +
+    "<p>Servicio: " + servicio + "</p>" +
+    "<p>Día: " + dia + "</p>" +
+    "<p>Mes: " + (mes + 1) + " / " + anio + "</p>" +
+    "<p>Hora: " + hora + "</p>"
+    emailjs.send("service_34cw5xh", "template_xzscbb9", {
+    nombre: nombre,
+    servicio: servicio,
+    dia: dia,
+    hora: hora
+})
+}
+function registrar() {
+    var nombre = document.getElementById("nombre").value
+    var apellido = document.getElementById("apellido").value
+    var valor_corte = document.getElementById("valor_corte").value
+    var adicional = document.getElementById("adicional").value
+    var valor_adicional = document.getElementById("valor_adicional").value
+    var total = Number(valor_corte) + Number(valor_adicional)
+
+    document.getElementById("factura").innerHTML =
+        "<h2>SALOM BARBER VIP</h2>" +
+        "<p>Cliente: " + nombre + " " + apellido + "</p>" +
+        "<p>Valor corte: $" + valor_corte + "</p>" +
+        "<p>Adicional: " + adicional + "</p>" +
+        "<hr>" +
+        "<p>Total: $" + total + "</p>"
+}
+
+    </script>
+
+
+</body>
+</html>
