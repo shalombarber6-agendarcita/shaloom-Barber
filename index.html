@@ -154,14 +154,21 @@
 
         var scriptURL = "https://script.google.com/macros/s/AKfycby20D0kPwecI1hhtT35-Rcv0ZPqrBMk9gLwbXPl8KvPWz-bdOefyu5F4hlVl_vPSdfhiQ/exec"
 
-        fetch(scriptURL, {
-            method: "POST",
+        var form = new FormData()
+        form.append("nombre", nombre)
+        form.append("servicio", servicio)
+        form.append("fecha", fecha)
+        form.append("dia", dia)
+        form.append("hora", hora)
 
-body: "nombre=" + nombre + "&servicio=" + servicio + "&fecha=" + fecha + "&dia=" + dia + "&hora=" + hora   
+        fetch(scriptURL, {
+           method: "POST",
+           body: form
         })
+        
         .then(res => res.text())
         .then(text => {
-    var data = JSON.parse(text)
+           var data = JSON.parse(text)
             if (data.status === "ocupado") {
                 alert("⚠️ Esa fecha y hora ya está ocupada. Por favor elige otra.")
                 return
